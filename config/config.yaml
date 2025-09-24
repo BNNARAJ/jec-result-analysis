@@ -1,0 +1,92 @@
+# JEC Result Analysis Configuration File
+
+# JEC Portal Settings
+portal:
+  base_url: "https://www.jecjabalpur.ac.in/exam/programselect.aspx?id=%$"
+  timeout: 30  # seconds
+  retry_attempts: 3
+  delay_between_requests: 2  # seconds
+
+# Selenium WebDriver Settings
+webdriver:
+  # Path to ChromeDriver (relative to project root)
+  chromedriver_path: "chromedriver.exe"
+  # Browser options
+  headless: false
+  window_size: [1920, 1080]
+  # Page load timeout
+  page_load_timeout: 30
+  # Implicit wait timeout
+  implicit_wait: 10
+
+# CAPTCHA Solving Settings
+captcha:
+  # Google Cloud Vision API settings
+  api_enabled: true
+  # Credentials file path (set to null to use GOOGLE_APPLICATION_CREDENTIALS env var)
+  credentials_file: "jec_keys.json"
+  # Retry settings
+  max_retries: 5
+  retry_delay: 1  # seconds
+  # Image processing
+  temp_image_path: "c.jpg"
+  cleanup_temp_files: true
+
+# Data Processing Settings
+data_processing:
+  # Roll number ranges - customize these based on your needs
+  excluded_roll_numbers: [7, 11, 22, 27, 34, 43, 50, 62, 67, 68]
+  # Default range settings
+  default_start_roll: 1
+  default_end_roll: 68
+  
+  # Data cleaning options
+  remove_duplicate_entries: true
+  validate_gpa_range: true
+  min_gpa: 0.0
+  max_gpa: 10.0
+
+# Export Settings
+export:
+  # Default output directory
+  output_dir: "data"
+  # File formats
+  csv_enabled: true
+  excel_enabled: true
+  # File naming
+  filename_pattern: "{department}_{semester}SEM_{timestamp}"
+  include_timestamp: true
+
+# Logging Settings (overridden by logging.yaml)
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+# Department and Semester Mappings
+departments:
+  AI: "Artificial Intelligence and Data Science"
+  CE: "Civil Engineering"
+  EE: "Electrical Engineering"
+  ME: "Mechanical Engineering"
+  CSE: "Computer Science and Engineering"
+  ECE: "Electronics and Communication Engineering"
+
+# Subject Code Mappings (for analysis)
+subject_types:
+  T: "Theory"
+  P: "Practical"
+  AD: "Additional"
+
+# Grade Points Mapping
+grade_points:
+  "A+": 10
+  "A": 9
+  "B+": 8
+  "B": 7
+  "C+": 6
+  "C": 5
+  "D": 4
+  "F": 0
+  "I": 0  # Incomplete
+  "Q": 0  # Qualified (non-graded)
+  "C##": 5  # Grace marks
